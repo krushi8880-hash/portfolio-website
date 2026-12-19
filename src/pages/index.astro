@@ -2,39 +2,15 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Slot from '../components/Slot.astro';
-import StatusTag from '../components/StatusTag.astro';
+import ProjectList from '../components/ProjectList.astro';
+import MoreProjects from '../components/MoreProjects.astro';
 import { u } from '../lib/url';
-import { leadImage, hasImage } from '../lib/images';
+import { hasImage } from '../lib/images';
 import { pdfs } from '../lib/pdfs';
 import { site, whatsappUrl } from '../site.config';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const filters = [
-  ['all', 'All'],
-  ['corporate', 'Corporate and healthcare'],
-  ['residential', 'Residential and farmhouse'],
-  ['terrace', 'Terrace'],
-  ['drawings', 'Drawings'],
-] as const;
-
-// The lead picture for each card: its hero, else its first gallery picture or drawing.
-const cardSlot = (p: (typeof projects)[number]) => {
-  const fall = [...p.data.gallery.map((g) => g.slot), ...p.data.drawings.map((d) => d.slot), ...(p.data.variations?.flatMap((v) => v.options.map((o) => o.slot)) ?? [])];
-  return leadImage(p.id, fall)?.slot ?? 'hero';
-};
-
 const kompally = projects.find((p) => p.id === 'kompally-residence')!;
-const more = [
-  ['Kenworth Tower 12, parking planters', 'May–Jun 2025', 'Design and execution'],
-  ['Bistro entrance, Madhapur', '2025', '3D design in SketchUp'],
-  ['Taj Deccan restaurant', '2025', 'Execution supervision, plant arrangement'],
-  ['Terrace irrigation, Amberpet', '2025', 'Irrigation installation'],
-  ['Farmhouse, Bodhan', '2025', 'Landscape design and planting plan'],
-  ['Function hall, Kondamallepally', '2024', 'Landscape design'],
-  ['Farmhouse with amphitheatre', '', 'AutoCAD layout'],
-  ['Park layout', '', 'Landscape layout'],
-  ['Industrial designer planter', '', 'Planter design'],
-];
 ---
 <Base title="Rushikesh Teja, landscape designer and horticulturist, Hyderabad" description="Landscape designer and horticulturist in Hyderabad. Site study, planting plans, AutoCAD, SketchUp and Blender drawings, landscape layouts and execution across 25+ projects.">
 
@@ -57,35 +33,10 @@ const more = [
 
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="container">
-        <div class="work__head">
-          <h2 id="work-title">Selected work</h2>
-          <ul class="chips" aria-label="Filter projects">
-            {filters.map(([key, label]) => (
-              <li><a class="chip" href={key === 'all' ? '#work' : `#work-${key}`} data-filter={key} aria-current={key === 'all' ? 'true' : 'false'}>{label}</a></li>
-            ))}
-          </ul>
-        </div>
-          <p class="visually-hidden" aria-live="polite" data-filter-count></p>
-          <ol class="index">
-            {projects.map((p, i) => {
-              const firstOf = filters.filter(([k]) => k !== 'all' && p.data.categories.includes(k as never) && projects.findIndex((q) => q.data.categories.includes(k as never)) === i).map(([k]) => k);
-              return (
-                <li data-cats={p.data.categories.join(' ')}>
-                  {firstOf.map((k) => <span id={`work-${k}`} />)}
-                  <a class="ix" href={u(`/work/${p.id}/`)}>
-                    <Slot folder={p.id} name={cardSlot(p)} alt="" ratio="4 / 3" sizes={i === 0 ? '360px' : '240px'} eager={i < 2} />
-                    <span class="ix__text">
-                      <span class="ix__title">{p.data.title}</span>
-                      <span class="ix__scope">{p.data.scope}</span>
-                      <span class="ix__meta ix__meta-inline">{p.data.facts.location}, {p.data.facts.year}</span>
-                    </span>
-                    <span class="ix__meta ix__meta-col">{p.data.facts.location}<br />{p.data.facts.year}</span>
-                    <span class="ix__tag"><StatusTag status={p.data.status} /></span>
-                  </a>
-                </li>
-              );
-            })}
-          </ol>
+        <ProjectList projects={projects}>
+          <h2 slot="title" id="work-title">Selected work</h2>
+        </ProjectList>
+        <p class="work__all"><a class="textlink" href={u('/projects/')}>All projects</a></p>
     </div>
   </section>
 
@@ -93,11 +44,11 @@ const more = [
     <div class="container">
       <div class="head">
         <h2 id="case-title">One project, opened up</h2>
-        <p class="lead">Kompally residence: the front and back yards of a family home, now under design. 8 drawing sets, 42 A2 sheets and a quantity BOQ for the contractor.</p>
+        <p class="lead">Kompally residence: the front and back yards of a family home, now under design. 8 drawing sets, 44 A2 sheets and a quantity BOQ for the contractor.</p>
       </div>
       <div class="case__row">
         <figure class="case__main">
-          <a class="zoomable" href={u(`/work/${kompally.id}/`)} aria-label="Kompally residence, read the project">
+          <a class="zoomable" href={u(`/projects/${kompally.id}/`)} aria-label="Kompally residence, read the project">
             <Slot folder={kompally.id} name="hero" alt={kompally.data.heroAlt} ratio="3 / 2" sizes="(min-width: 48rem) 58vw, 100vw" />
           </a>
           <figcaption class="caption">Proposed pond with stone seaters (Blender model)</figcaption>
@@ -115,7 +66,7 @@ const more = [
       </div>
       <div class="case__foot">
         <p>Pond plumbing and filtration, drip irrigation, 12 V lighting, floor drains on soak pits.</p>
-        <a class="textlink" href={u(`/work/${kompally.id}/`)}>Read the project</a>
+        <a class="textlink" href={u(`/projects/${kompally.id}/`)}>Read the project</a>
       </div>
     </div>
   </section>
@@ -150,21 +101,7 @@ const more = [
     </div>
   </section>
 
-  <section class="band band--cream" aria-labelledby="more-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="more-title">More projects</h2>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Scope and role</th></tr></thead>
-          <tbody>
-            {more.map(([name, year, scope]) => <tr><td>{name}</td><td class="num">{year}</td><td>{scope}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+  <MoreProjects />
 
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container about">

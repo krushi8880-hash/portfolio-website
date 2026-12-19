@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import MoreProjects from '../../components/MoreProjects.astro';
+import { u } from '../../lib/url';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects | Rushikesh Teja, landscape designer and horticulturist" description="Landscape projects in Hyderabad: corporate and healthcare, residential and farmhouse, terrace gardens. Each project has its own page with status, scope, pictures and drawings.">
+  <section class="work work--page" aria-labelledby="work-title">
+    <div class="container">
+      <a class="back" href={u('/')}>Home</a>
+      <ProjectList projects={projects}>
+        <h1 slot="title" id="work-title">Projects</h1>
+      </ProjectList>
+    </div>
+  </section>
+  <MoreProjects />
+</Base>

@@ -8,7 +8,7 @@ Drop a picture in with the right name (any of .jpg, .jpeg, .png, .webp), then ru
 
 Rules: drawings are cropped to the drawing area (no title block, it carries the client's name); never use AI "photorealistic" edits (files whose names start "Transform" or "Treat" are refused); before/after pairs must be taken from exactly the same spot.
 
-Status as of the last `npm run photos`: 40 filled, 27 missing.
+Status as of the last `npm run photos`: 53 filled, 27 missing.
 
 | Folder | File name | What goes there | Shape and size | Status |
 |---|---|---|---|---|
@@ -39,6 +39,19 @@ Status as of the last `npm run photos`: 40 filled, 27 missing.
 | kompally-residence | drawing-vg-pump | Garden layouts | white background, drawing area only | filled |
 | kompally-residence | drawing-pz-levels | Garden layouts | white background, drawing area only | filled |
 | kompally-residence | drawing-front-planting | Garden layouts | white background, drawing area only | filled |
+| kompally-residence | drawing-a-02 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-p-02 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-pa-a-01 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-bp-a-02 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-bp-e-01 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-fy-a-03 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-fy-s-01 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-pz-a-03 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-pl-a-01 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-pl-a-03 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-vg-a-05 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-vg-p-02 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
+| kompally-residence | drawing-sw-a-02 | Selected drawing sheets (others kept in _not-on-site) | white background, drawing area only, title block removed | filled |
 | kompally-residence | render-memorial-mandapam | Blender renders | any | filled |
 | kompally-residence | render-wall-niche | Blender renders | any | filled |
 | kompally-residence | gallery-01 | Extra site photos or renders | any | filled |

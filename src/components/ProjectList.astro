@@ -1,0 +1,53 @@
+---
+// The project list with filter chips. Used on the home page and on /projects/.
+import type { CollectionEntry } from 'astro:content';
+import Slot from './Slot.astro';
+import StatusTag from './StatusTag.astro';
+import { u } from '../lib/url';
+import { leadImage } from '../lib/images';
+
+interface Props { projects: CollectionEntry<'projects'>[]; }
+const { projects } = Astro.props;
+const filters = [
+  ['all', 'All'],
+  ['corporate', 'Corporate and healthcare'],
+  ['residential', 'Residential and farmhouse'],
+  ['terrace', 'Terrace'],
+  ['drawings', 'Drawings'],
+] as const;
+
+// The lead picture for each card: its hero, else its first gallery picture or drawing.
+const cardSlot = (p: (typeof projects)[number]) => {
+  const fall = [...p.data.gallery.map((g) => g.slot), ...p.data.drawings.map((d) => d.slot), ...(p.data.variations?.flatMap((v) => v.options.map((o) => o.slot)) ?? [])];
+  return leadImage(p.id, fall)?.slot ?? 'hero';
+};
+---
+        <div class="work__head">
+          <slot name="title" />
+          <ul class="chips" aria-label="Filter projects">
+            {filters.map(([key, label]) => (
+              <li><a class="chip" href={key === 'all' ? '#work' : `#work-${key}`} data-filter={key} aria-current={key === 'all' ? 'true' : 'false'}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
+          <p class="visually-hidden" aria-live="polite" data-filter-count></p>
+          <ol class="index">
+            {projects.map((p, i) => {
+              const firstOf = filters.filter(([k]) => k !== 'all' && p.data.categories.includes(k as never) && projects.findIndex((q) => q.data.categories.includes(k as never)) === i).map(([k]) => k);
+              return (
+                <li data-cats={p.data.categories.join(' ')}>
+                  {firstOf.map((k) => <span id={`work-${k}`} />)}
+                  <a class="ix" href={u(`/projects/${p.id}/`)}>
+                    <Slot folder={p.id} name={cardSlot(p)} alt="" ratio="4 / 3" sizes={i === 0 ? '360px' : '240px'} eager={i < 2} />
+                    <span class="ix__text">
+                      <span class="ix__title">{p.data.title}</span>
+                      <span class="ix__scope">{p.data.scope}</span>
+                      <span class="ix__meta ix__meta-inline">{p.data.facts.location}, {p.data.facts.year}</span>
+                    </span>
+                    <span class="ix__meta ix__meta-col">{p.data.facts.location}<br />{p.data.facts.year}</span>
+                    <span class="ix__tag"><StatusTag status={p.data.status} /></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>

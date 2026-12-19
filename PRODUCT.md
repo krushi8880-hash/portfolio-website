@@ -32,7 +32,7 @@ A horticulturist who designs: every layout starts from the plant (light, space, 
 
 ## Capabilities and Constraints
 
-- Home page, seven project pages (`/work/<slug>/`), About, 404, a "More projects" table, PDF downloads.
+- Home page, a Projects index (`/projects/`), seven project pages (`/projects/<slug>/`), drawing-set pages for Kompally (`/projects/kompally-residence/<set>/`, 8 sets, 44 sheets), About, 404, a "More projects" table, PDF downloads.
 - Interactive pieces: floating WhatsApp link, call and email links, before/after slider (only for identically framed pairs), MEK variation switcher, lightbox, drawing viewer, filter chips. No pop-ups, cookie banners, other chat widgets, autoplay, sound or scroll-jacking.
 - Every image is a fixed-name slot; missing images show a calm placeholder (galleries just omit them).
 - LinkedIn link hidden behind `showLinkedIn: false` until the owner enables it.

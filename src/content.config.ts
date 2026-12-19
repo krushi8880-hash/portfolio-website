@@ -38,6 +38,7 @@ const projects = defineCollection({
     slider: z.object({ before: shot, after: shot }).optional(),
     gallery: z.array(shot).default([]),
     drawings: z.array(shot.extend({ code: z.string().optional() })).default([]),
+    drawingsLead: z.string().optional(), // line under the Drawings heading
   }),
 });
 

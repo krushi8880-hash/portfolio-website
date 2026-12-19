@@ -345,3 +345,10 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Style guide ---------- */
 .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .sg-swatches span { display: block; height: 4rem; margin-bottom: var(--space-xs); border: 1px solid var(--color-rule); }
+
+/* ---------- Projects section ---------- */
+.work--page { padding-top: var(--space-lg); }
+.work--page .work__head h1 { font-size: var(--text-display); max-width: none; }
+.work__all { margin: var(--space-lg) 0 0; }
+/* A page that ends on a band runs straight into the footer, with no dead strip between */
+main:has(> :last-child.band) + .foot, main:has(> article > :last-child.band) + .foot { margin-top: 0; }

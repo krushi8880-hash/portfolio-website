@@ -1,13 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Slot from '../../components/Slot.astro';
-import Shot from '../../components/Shot.astro';
-import StatusTag from '../../components/StatusTag.astro';
-import FactTable from '../../components/FactTable.astro';
-import { u } from '../../lib/url';
-import { leadImage, hasImage } from '../../lib/images';
-import { bot } from '../../lib/text';
+import Base from '../../../layouts/Base.astro';
+import Slot from '../../../components/Slot.astro';
+import Shot from '../../../components/Shot.astro';
+import StatusTag from '../../../components/StatusTag.astro';
+import FactTable from '../../../components/FactTable.astro';
+import { u } from '../../../lib/url';
+import { leadImage, hasImage } from '../../../lib/images';
+import { bot } from '../../../lib/text';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -36,14 +36,14 @@ const desc = `${d.title}: ${d.scope}. ${d.facts.location}, ${d.facts.year}.`;
       <div class="container">
         <div class="p-head">
           <div class="p-title">
-            <a class="back" href={u('/#work')}>All work</a>
+            <a class="back" href={u('/projects/')}>All projects</a>
             <StatusTag status={d.status} />
             <h1>{d.title}</h1>
             <p class="lead">{d.scope}</p>
           </div>
           <div class="p-visual">
             {lead && heroIsDrawing ? (
-              <a class="zoomable" href={u(`/work/${p.id}/#drawings`)} aria-label="Go to the drawings">
+              <a class="zoomable" href={u(`/projects/${p.id}/#drawings`)} aria-label="Go to the drawings">
                 <Slot folder={p.id} name={heroSlot} alt={d.heroAlt} ratio="4 / 3" sizes="(min-width: 60rem) 56vw, 100vw" eager kind="drawing" />
               </a>
             ) : (
@@ -143,11 +143,11 @@ const desc = `${d.title}: ${d.scope}. ${d.facts.location}, ${d.facts.year}.`;
     )}
 
     {drawings.length > 0 && (
-      <section class="band band--cream" id="drawings" aria-labelledby="dr-title">
+      <section class="band band--cream" id="drawings" aria-labelledby="dr-title" data-wa-away>
         <div class="container">
           <div class="head">
             <h2 id="dr-title">Drawings</h2>
-            <p class="lead">Landscape layouts, cropped to the drawing area. Open one to zoom.</p>
+            <p class="lead">{d.drawingsLead ?? 'Landscape layouts, cropped to the drawing area. Open one to zoom.'}</p>
           </div>
           <ul class="drawings">
             {drawings.map((x) => <Shot folder={p.id} slot={x.slot} alt={x.alt} caption={x.caption} code={x.code} group="drawings" sizes="(min-width: 48rem) 50vw, 100vw" />)}
@@ -157,7 +157,7 @@ const desc = `${d.title}: ${d.scope}. ${d.facts.location}, ${d.facts.year}.`;
     )}
 
     <nav class="container section" aria-label="Next project">
-      <a class="next" href={u(`/work/${next.id}/`)}>
+      <a class="next" href={u(`/projects/${next.id}/`)}>
         <span class="label">Next project</span>
         <span class="next__name">{next.data.title}</span>
       </a>

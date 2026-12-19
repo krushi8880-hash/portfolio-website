@@ -16,10 +16,21 @@ if (bar) {
 // Close the mobile menu after a link is picked.
 $$('.menu a').forEach((a) => a.addEventListener('click', () => $('.menu')?.toggleAttribute('open', false)));
 
-// The WhatsApp button steps aside while the footer is on screen.
+// The WhatsApp button steps aside while the footer is on screen, and on phones
+// while drawings are on screen, so it never covers a sheet.
 const wa = $('.wa');
 const foot = $('.foot');
-if (wa && foot) new IntersectionObserver(([e]) => wa.classList.toggle('is-away', e.isIntersecting)).observe(foot);
+if (wa && foot) {
+  const phone = matchMedia('(max-width: 40rem)');
+  const over = new Set<Element>();
+  const update = () => wa.classList.toggle('is-away', [...over].some((t) => t === foot || phone.matches));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
+    update();
+  });
+  [foot, ...$$('[data-wa-away]')].forEach((t) => io.observe(t));
+  phone.addEventListener('change', update);
+}
 
 // Filter chips: plain anchors without script; with script they filter in place and update the hash.
 const chips = $$<HTMLAnchorElement>('[data-filter]');

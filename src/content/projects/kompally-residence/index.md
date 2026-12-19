@@ -14,7 +14,7 @@ facts:
   software: AutoCAD, Blender
 heroAlt: Blender model of the proposed pond with stone seaters
 brief: A complete landscape and civil renovation of the front and back yards of a family home.
-whatIDid: Site study and measurements from a single reference point. Two concepts, then detailed design sets for every zone. 8 drawing sets, 42 A2 sheets, Blender models and a quantity BOQ for the contractor.
+whatIDid: Site study and measurements from a single reference point. Two concepts, then detailed design sets for every zone. 8 drawing sets, 44 A2 sheets, Blender models and a quantity BOQ for the contractor.
 comparison:
   today:
     slot: site-today
@@ -52,35 +52,60 @@ gallery:
     alt: Kompally residence, further view
   - slot: gallery-06
     alt: Kompally residence, further view
+drawingsLead: 13 of the 44 A2 sheets, one or two from each zone, cropped to the drawing area. Open one to zoom.
 drawings:
-  - slot: drawing-pond-section
+  - slot: drawing-a-02
     code: A-02
-    caption: Pond plan and sections, section A-A
-    alt: Pond section A-A showing the RCC shell, stone lining and ledge seat
-  - slot: drawing-pond-isometric
+    caption: "Pond: plan and sections"
+    alt: "Pond plan with sections A-A and B-B through the ledge, deep floor and seaters"
+  - slot: drawing-p-02
     code: P-02
-    caption: Pond plumbing isometric and schedule
-    alt: Isometric of the pond's suction and return pipework
-  - slot: drawing-pond-lighting
-    code: E-01
-    caption: Pond lighting plan and schematic
-    alt: Single-line schematic of the pond lights, transformer and pump timer
-  - slot: drawing-vg-irrigation
-    code: VG-P-01
-    caption: Vegetable garden irrigation
-    alt: Drip irrigation plan for the vegetable garden
-  - slot: drawing-vg-pump
-    code: VG-P-02
-    caption: Pump point and auto-fill schematic
-    alt: Schematic of the pump point and auto-fill chamber
-  - slot: drawing-pz-levels
-    code: PZ-S-01
-    caption: Paved zone levels and drainage
-    alt: Levels and drainage plan of the paved fruit-tree zone
-  - slot: drawing-front-planting
+    caption: "Pond: plumbing isometric, details and schedule"
+    alt: "Isometric of the pond pipework with skimmer, return inlet, light and trench details"
+  - slot: drawing-pa-a-01
+    code: PA-A-01
+    caption: "Pond area: Kadapa paving set-out"
+    alt: "Set-out plan of black Kadapa paving round the pond"
+  - slot: drawing-bp-a-02
+    code: BP-A-02
+    caption: "Back patio: Athangudi floor, set-out and edge"
+    alt: "Set-out of the Athangudi tile floor with its diamond border and edge section"
+  - slot: drawing-bp-e-01
+    code: BP-E-01
+    caption: "Back patio: lighting plan"
+    alt: "Lighting plan of the back patio with downlights, lanterns and step lights"
+  - slot: drawing-fy-a-03
+    code: FY-A-03
+    caption: "Front yard: paving set-out and cutting plan"
+    alt: "Paving plan of the front yard: grass pavers, granite approach and Athangudi patio"
+  - slot: drawing-fy-s-01
+    code: FY-S-01
+    caption: "Front yard: sections and details"
+    alt: "Sections through the parking, walk and planter, with door step and drain details"
+  - slot: drawing-pz-a-03
+    code: PZ-A-03
+    caption: "Paved zone: Tandur paving set-out and cutting"
+    alt: "Paving set-out of the paved zone with cut pieces round the tree openings"
+  - slot: drawing-pl-a-01
     code: PL-A-01
-    caption: Front yard planting plan
-    alt: Planting plan of the front yard
+    caption: "Planting: front yard parking strip and entrance"
+    alt: "Planting plan of the front yard strip and entrance planters"
+  - slot: drawing-pl-a-03
+    code: PL-A-03
+    caption: "Planting: south planter beside the pond"
+    alt: "Foliage planting plan of the south planter beside the pond"
+  - slot: drawing-vg-a-05
+    code: VG-A-05
+    caption: "Vegetable garden: planting plan, spacing and count"
+    alt: "Crop-by-crop planting plan of the vegetable troughs with spacing details"
+  - slot: drawing-vg-p-02
+    code: VG-P-02
+    caption: "Vegetable garden: pump point, auto-fill and drippers"
+    alt: "Schematic and isometric of the irrigation pump point, auto-fill chamber and drippers"
+  - slot: drawing-sw-a-02
+    code: SW-A-02
+    caption: "South wall: elevations, raised to 7'-0\""
+    alt: "Elevations of the south boundary wall raised to 7'-0\""
 ---
 
 ### Scope

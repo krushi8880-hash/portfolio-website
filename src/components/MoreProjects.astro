@@ -1,0 +1,29 @@
+---
+// Smaller projects, as a table. Used on the home page and on /projects/.
+const more = [
+  ['Kenworth Tower 12, parking planters', 'May–Jun 2025', 'Design and execution'],
+  ['Bistro entrance, Madhapur', '2025', '3D design in SketchUp'],
+  ['Taj Deccan restaurant', '2025', 'Execution supervision, plant arrangement'],
+  ['Terrace irrigation, Amberpet', '2025', 'Irrigation installation'],
+  ['Farmhouse, Bodhan', '2025', 'Landscape design and planting plan'],
+  ['Function hall, Kondamallepally', '2024', 'Landscape design'],
+  ['Farmhouse with amphitheatre', '', 'AutoCAD layout'],
+  ['Park layout', '', 'Landscape layout'],
+  ['Industrial designer planter', '', 'Planter design'],
+];
+---
+  <section class="band band--cream" aria-labelledby="more-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="more-title">More projects</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Scope and role</th></tr></thead>
+          <tbody>
+            {more.map(([name, year, scope]) => <tr><td>{name}</td><td class="num">{year}</td><td>{scope}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
