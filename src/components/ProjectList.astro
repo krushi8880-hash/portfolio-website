@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Slot from './Slot.astro';
 import StatusTag from './StatusTag.astro';
 import { u } from '../lib/url';
-import { leadImage } from '../lib/images';
+import { leadImage, hasImage } from '../lib/images';
 
 interface Props { projects: CollectionEntry<'projects'>[]; }
 const { projects } = Astro.props;
@@ -16,8 +16,10 @@ const filters = [
   ['drawings', 'Drawings'],
 ] as const;
 
-// The lead picture for each card: its hero, else its first gallery picture or drawing.
+// The lead picture for each card: the page hero if set, else its hero, else its first gallery picture or drawing.
 const cardSlot = (p: (typeof projects)[number]) => {
+  if (p.data.card && hasImage(p.id, p.data.card)) return p.data.card;
+  if (p.data.pageHero && hasImage(p.id, p.data.pageHero.slot)) return p.data.pageHero.slot;
   const fall = [...p.data.gallery.map((g) => g.slot), ...p.data.drawings.map((d) => d.slot), ...(p.data.variations?.flatMap((v) => v.options.map((o) => o.slot)) ?? [])];
   return leadImage(p.id, fall)?.slot ?? 'hero';
 };

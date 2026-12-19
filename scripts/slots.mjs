@@ -17,7 +17,7 @@ export const slots = [
   ['kompally-residence', ['drawing-pond-section', 'drawing-pond-isometric', 'drawing-pond-lighting'], 'Pond: section A-A, pipe isometric, lighting and pump schematic', 'white background, drawing area only'],
   ['kompally-residence', ['drawing-vg-irrigation', 'drawing-vg-pump', 'drawing-pz-levels', 'drawing-front-planting'], 'Garden layouts', 'white background, drawing area only'],
   ['kompally-residence', ['drawing-a-02', 'drawing-p-02', 'drawing-pa-a-01', 'drawing-bp-a-02', 'drawing-bp-e-01', 'drawing-fy-a-03', 'drawing-fy-s-01', 'drawing-pz-a-03', 'drawing-pl-a-01', 'drawing-pl-a-03', 'drawing-vg-a-05', 'drawing-vg-p-02', 'drawing-sw-a-02'], 'Selected drawing sheets (others kept in _not-on-site)', 'white background, drawing area only, title block removed'],
-  ['kompally-residence', ['render-memorial-mandapam', 'render-wall-niche'], 'Blender renders', 'any'],
+  ['kompally-residence', ['render-memorial-mandapam', 'render-wall-niche', 'render-front-yard'], 'Renders (render-front-yard is the card picture)', 'any'],
   ['kompally-residence', range('gallery', 1, 6), 'Extra site photos or renders', 'any'],
   ['pedda-amberpet-farmhouse', ['hero'], 'Best site photo', '16:9'],
   ['pedda-amberpet-farmhouse', ['drawing-landscape-plan'], 'Colour AutoCAD landscape plan', 'white background, drawing area only'],

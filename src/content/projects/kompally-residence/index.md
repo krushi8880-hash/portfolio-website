@@ -13,6 +13,10 @@ facts:
   role: Brief to BOQ
   software: AutoCAD, Blender
 heroAlt: Blender model of the proposed pond with stone seaters
+pageHero:
+  slot: drawing-pond-isometric
+  alt: Isometric of the pond pipework, from the skimmer and eyeball inlets to the pump and cartridge filter
+card: render-front-yard
 brief: A complete landscape and civil renovation of the front and back yards of a family home.
 whatIDid: Site study and measurements from a single reference point. Two concepts, then detailed design sets for every zone. 8 drawing sets, 44 A2 sheets, Blender models and a quantity BOQ for the contractor.
 comparison:
@@ -32,6 +36,9 @@ slider:
     slot: after-01
     alt: The yard after work, from the same spot
 gallery:
+  - slot: render-front-yard
+    caption: Front yard, proposed, grass pavers and a raised planter (render)
+    alt: Render of the proposed front yard with grass pavers and a raised planter in front of the house
   - slot: render-memorial-mandapam
     caption: Paved zone, open terracotta mandapam (Blender)
     alt: Blender render of an open terracotta mandapam in the paved fruit-tree zone

@@ -22,6 +22,8 @@ const projects = defineCollection({
       software: z.string().optional(),
     }),
     heroAlt: z.string(),
+    pageHero: shot.optional(), // a different lead picture for the project page and its card (the home feature keeps "hero")
+    card: z.string().optional(), // slot for the project's card in the lists, if it should differ from the page hero
     brief: z.string().optional(),
     whatIDid: z.string(),
     variations: z.array(z.object({

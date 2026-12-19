@@ -18,8 +18,10 @@ const d = p.data;
 const { Content } = await render(p);
 const hasBody = Boolean(p.body?.trim());
 
-// The hero: the hero slot, else the first picture or drawing that exists.
-const lead = leadImage(p.id, [...d.gallery.map((g) => g.slot), ...d.drawings.map((x) => x.slot)]);
+// The hero: pageHero if set, else the hero slot, else the first picture or drawing that exists.
+const pageHero = d.pageHero && hasImage(p.id, d.pageHero.slot) ? d.pageHero : null;
+const lead = pageHero ? { slot: pageHero.slot } : leadImage(p.id, [...d.gallery.map((g) => g.slot), ...d.drawings.map((x) => x.slot)]);
+const heroAlt = pageHero?.alt ?? d.heroAlt;
 const heroSlot = lead?.slot ?? 'hero';
 const heroIsDrawing = heroSlot.startsWith('drawing-');
 const gallery = d.gallery.filter((g) => hasImage(p.id, g.slot) && g.slot !== heroSlot);
@@ -44,10 +46,10 @@ const desc = `${d.title}: ${d.scope}. ${d.facts.location}, ${d.facts.year}.`;
           <div class="p-visual">
             {lead && heroIsDrawing ? (
               <a class="zoomable" href={u(`/projects/${p.id}/#drawings`)} aria-label="Go to the drawings">
-                <Slot folder={p.id} name={heroSlot} alt={d.heroAlt} ratio="4 / 3" sizes="(min-width: 60rem) 56vw, 100vw" eager kind="drawing" />
+                <Slot folder={p.id} name={heroSlot} alt={heroAlt} sizes="(min-width: 60rem) 56vw, 100vw" eager kind="drawing" />
               </a>
             ) : (
-              <Slot folder={p.id} name={heroSlot} alt={d.heroAlt} ratio="4 / 3" sizes="(min-width: 60rem) 56vw, 100vw" eager />
+              <Slot folder={p.id} name={heroSlot} alt={heroAlt} sizes="(min-width: 60rem) 56vw, 100vw" eager />
             )}
           </div>
         </div>

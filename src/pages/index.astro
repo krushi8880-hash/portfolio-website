@@ -25,7 +25,7 @@ const kompally = projects.find((p) => p.id === 'kompally-residence')!;
           </div>
       </div>
       <figure class="hero__photo">
-        <Slot folder="home" name="hero" alt="A monstera in a black patterned planter" ratio="4 / 5" sizes="(min-width: 60rem) 34vw, 26rem" eager />
+        <Slot folder="home" name="hero" alt="A monstera in a black patterned planter" ratio="3 / 4" sizes="(min-width: 60rem) 34vw, 26rem" eager />
         {hasImage('home', 'hero') && <figcaption class="caption">Monstera in a black planter</figcaption>}
       </figure>
     </div>
@@ -105,7 +105,7 @@ const kompally = projects.find((p) => p.id === 'kompally-residence')!;
 
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container about">
-      <Slot folder="home" name="portrait" alt={`Portrait of ${site.fullName}`} ratio="4 / 5" sizes="(min-width: 60rem) 38vw, 26rem" />
+      <Slot folder="home" name="portrait" class="slot--head" alt={`Portrait of ${site.fullName}`} ratio="4 / 5" sizes="(min-width: 60rem) 38vw, 26rem" />
       <div class="about__text">
         <h2 id="about-title">{site.fullName}</h2>
         <p>I am a landscape designer and horticulturist from Hyderabad. My training is in horticulture, so every layout I draw starts with the plant: what suits the light, the space and the care it will actually get.</p>
