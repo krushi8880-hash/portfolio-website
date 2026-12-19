@@ -1,0 +1,24 @@
+// Everything about the owner that appears on the site lives here.
+export const site = {
+  name: 'Rushikesh Teja',
+  fullName: 'Kurapati Rushikesh Teja',
+  jobTitle: 'Landscape Designer and Horticulturist',
+  roleLine: 'Landscape designer and horticulturist, Hyderabad',
+  city: 'Hyderabad',
+  region: 'Telangana',
+  country: 'India',
+  email: 'rushikeshteja1804@gmail.com',
+  phoneDisplay: '+91 63011 64099',
+  phoneTel: '+916301164099',
+  whatsappNumber: '916301164099',
+  whatsappMessage: 'Hi Rushikesh, I saw your portfolio and would like to talk about a project.',
+  linkedIn: 'https://www.linkedin.com/in/rushikesh-kurapati-a539a1236',
+  // Turn on once the LinkedIn profile is updated.
+  showLinkedIn: false,
+  resumePdf: 'Rushikesh_Teja_Resume.pdf',
+  portfolioPdf: 'Rushikesh_Teja_Landscape_Portfolio_2026.pdf',
+  // Where `npm run photos` copies pictures from. Change it if the folder moves.
+  photosDir: 'D:\\Oasis_Application\\7_Website_Photos',
+};
+
+export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`;

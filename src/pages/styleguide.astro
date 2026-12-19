@@ -1,0 +1,49 @@
+---
+// Every component in every state. Not linked from the site and not indexed.
+import Base from '../layouts/Base.astro';
+import Slot from '../components/Slot.astro';
+import StatusTag from '../components/StatusTag.astro';
+import FactTable from '../components/FactTable.astro';
+const swatches = ['paper', 'paper-2', 'paper-3', 'ink', 'ink-2', 'muted', 'rule', 'accent', 'accent-2', 'accent-deep', 'sheet'];
+---
+<Base title="Style guide | Rushikesh Teja" description="Components and states." noindex>
+  <section class="page section--last">
+    <div class="container" style="display:grid;gap:var(--space-2xl)">
+      <h1>Style guide</h1>
+      <div class="head"><h2>Colour</h2>
+        <ul class="sg-swatches">{swatches.map((s) => <li><span style={`background:var(--color-${s})`}></span>{s}</li>)}</ul>
+      </div>
+      <div class="head"><h2>Type</h2>
+        <p style="font-family:var(--font-display);font-size:var(--text-display);color:var(--color-ink);line-height:1">Plants first.</p>
+        <h2>Section head</h2><h3>Item title</h3><p class="lead">Lead line under a head.</p>
+        <p>Body text with a botanical name, <i class="bot">Syzygium myrtifolium</i>, and <a href="#">a link</a>.</p>
+        <p class="caption">Caption and label size</p>
+      </div>
+      <div class="head"><h2>Buttons</h2>
+        <div class="actions">
+          <a class="btn btn--primary" href="#">Primary</a><a class="btn" href="#">Secondary</a><a class="btn btn--quiet" href="#">Quiet</a>
+          <a class="btn btn--primary" aria-disabled="true">Disabled</a><button class="btn" aria-busy="true">Loading</button>
+        </div>
+        <p class="caption">Hover, focus (Tab), active (press) and reduced motion apply to all of these.</p>
+      </div>
+      <div class="head"><h2>Status tags</h2>
+        <div class="actions"><StatusTag status="installed" /><StatusTag status="installed-artificial" /><StatusTag status="plan" /><StatusTag status="concept" /><StatusTag status="under-design" /><StatusTag status="visualisation" /></div>
+      </div>
+      <div class="head"><h2>Fact table</h2>
+        <FactTable facts={{ location: 'Kompally, Hyderabad', year: 'Since Nov 2026', type: 'Residential, 2,500 sq ft', status: 'Under design', role: 'Brief to BOQ', software: 'AutoCAD, Blender' }} />
+      </div>
+      <div class="head"><h2>Picture slots</h2>
+        <div class="case__row">
+          <Slot folder="kompally-residence" name="hero" alt="Filled slot" ratio="3 / 2" />
+          <div class="case__side">
+            <Slot folder="royal-villas-shamshabad" name="hero" alt="Empty photo slot" ratio="16 / 9" />
+            <Slot folder="mek-warehouse" name="drawing-planter-plan" alt="Empty drawing slot" ratio="16 / 9" />
+          </div>
+        </div>
+      </div>
+      <div class="head"><h2>Chips</h2>
+        <ul class="chips"><li><a class="chip" href="#" aria-current="true">Selected</a></li><li><a class="chip" href="#">Idle</a></li></ul>
+      </div>
+    </div>
+  </section>
+</Base>

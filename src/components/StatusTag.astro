@@ -1,0 +1,7 @@
+---
+import { statusInfo, type Status } from '../lib/status';
+interface Props { status: Status; }
+const { status } = Astro.props;
+const s = statusInfo[status];
+---
+<span class:list={['tag', s.built ? 'tag--built' : 'tag--unbuilt']}>{s.label}</span>

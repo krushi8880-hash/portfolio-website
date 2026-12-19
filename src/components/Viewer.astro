@@ -1,0 +1,22 @@
+---
+// One dialog for the lightbox (photos) and the drawing viewer (zoom and pan).
+---
+<dialog id="viewer" class="viewer" aria-label="Picture viewer">
+  <div class="viewer__top">
+    <div class="viewer__zoom" hidden>
+      <button type="button" class="vbtn" data-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="vbtn" data-zoom="reset">Fit</button>
+      <button type="button" class="vbtn" data-zoom="in" aria-label="Zoom in">+</button>
+      <a class="vbtn viewer__full" href="#" target="_blank" rel="noopener" hidden>Open full size</a>
+    </div>
+    <button type="button" class="vbtn viewer__close">Close</button>
+  </div>
+  <div class="viewer__stage">
+    <img class="viewer__img" alt="" />
+  </div>
+  <div class="viewer__bottom">
+    <button type="button" class="vbtn viewer__nav viewer__prev" aria-label="Previous picture">Previous</button>
+    <p class="viewer__cap" aria-live="polite"></p>
+    <button type="button" class="vbtn viewer__nav viewer__next" aria-label="Next picture">Next</button>
+  </div>
+</dialog>

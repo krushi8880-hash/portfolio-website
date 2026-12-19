@@ -1,0 +1,111 @@
+---
+import '@fontsource/prata/400.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/site.css';
+import { getImage } from 'astro:assets';
+import { site, whatsappUrl } from '../site.config';
+import { u } from '../lib/url';
+import { pdfs } from '../lib/pdfs';
+import { findImage } from '../lib/images';
+import WhatsApp from '../components/WhatsApp.astro';
+import Viewer from '../components/Viewer.astro';
+
+interface Props { title: string; description: string; noindex?: boolean; ogImage?: string; }
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = findImage('home', 'og-card');
+const ogUrl = new URL(og ? (await getImage({ src: og, width: 1200, height: 630, format: 'jpg' })).src : u('/og-card.png'), Astro.site).href;
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.fullName, jobTitle: site.jobTitle,
+  email: `mailto:${site.email}`, telephone: site.phoneTel, url: new URL(u('/'), Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
+  ...(site.showLinkedIn ? { sameAs: [site.linkedIn] } : {}),
+};
+const year = 2026;
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0f2a1d" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="banner">
+    <div class="container banner__in">
+      <p>{site.roleLine}</p>
+      {pdfs.portfolio && <a href={pdfs.portfolio} download>Download the portfolio (PDF)</a>}
+    </div>
+  </div>
+  <header class="bar" data-bar>
+    <div class="container bar__in">
+      <a class="wordmark" href={u('/')}>{site.name}</a>
+      <nav aria-label="Main" class="nav">
+        <ul class="nav__list">
+          <li><a href={u('/#work')}>Work</a></li>
+          <li><a href={u('/#approach')}>Approach</a></li>
+          <li><a href={u('/about/')}>About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        {pdfs.portfolio && <a class="btn btn--quiet btn--sm" href={pdfs.portfolio} download>Portfolio PDF</a>}
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul class="menu__list">
+          <li><a href={u('/#work')}>Work</a></li>
+          <li><a href={u('/#approach')}>Approach</a></li>
+          <li><a href={u('/about/')}>About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          {pdfs.portfolio && <li><a href={pdfs.portfolio} download>Portfolio PDF</a></li>}
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="container">
+      <div class="foot__top">
+        <h2 class="foot__head">Let’s talk.</h2>
+        <p class="lead foot__line">Tell me about the site, the light it gets and the care it will get.</p>
+      </div>
+      <ul class="foot__contact">
+        <li><span class="label">WhatsApp</span><a href={whatsappUrl} target="_blank" rel="noopener">Message me</a></li>
+        <li><span class="label">Phone</span><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
+        <li><span class="label">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span class="label">Based in</span><span>{site.city}, {site.country}</span></li>
+      </ul>
+      <div class="foot__actions">
+        {pdfs.resume && <a class="btn btn--line" href={pdfs.resume} download>Resume PDF</a>}
+        {pdfs.portfolio && <a class="btn btn--line" href={pdfs.portfolio} download>Portfolio PDF</a>}
+        {site.showLinkedIn && <a class="btn btn--line" href={site.linkedIn} target="_blank" rel="noopener">LinkedIn</a>}
+      </div>
+      <p class="foot__mast" aria-hidden="true">{site.name}</p>
+      <p class="foot__legal">© {year} {site.fullName}</p>
+    </div>
+  </footer>
+  <WhatsApp />
+  <Viewer />
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

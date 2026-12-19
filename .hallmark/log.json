@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "Catalogue (Index of projects)",
+  "theme": "hedgerow",
+  "axes": "dark/high-contrast-serif/chromatic-green",
+  "hero": "Settled (swapped from Index; the index is section two)",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "owner photographs, renders, drawings",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "index-case-steps-rows-table-split-mast",
+  "sections": [
+   "hero",
+   "index",
+   "case",
+   "steps",
+   "rows",
+   "table",
+   "split",
+   "footer"
+  ],
+  "signature": "the work index as a field guide, built apart from drawn",
+  "waived": [
+   "83",
+   "58",
+   "77"
+  ],
+  "prompt": "Portfolio of a landscape designer and horticulturist, Hyderabad",
+  "date": "2026-12-18",
+  "mode": "build"
+ }
+]

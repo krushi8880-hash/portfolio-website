@@ -1,0 +1,166 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Slot from '../../components/Slot.astro';
+import Shot from '../../components/Shot.astro';
+import StatusTag from '../../components/StatusTag.astro';
+import FactTable from '../../components/FactTable.astro';
+import { u } from '../../lib/url';
+import { leadImage, hasImage } from '../../lib/images';
+import { bot } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+}
+const { p, next } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const hasBody = Boolean(p.body?.trim());
+
+// The hero: the hero slot, else the first picture or drawing that exists.
+const lead = leadImage(p.id, [...d.gallery.map((g) => g.slot), ...d.drawings.map((x) => x.slot)]);
+const heroSlot = lead?.slot ?? 'hero';
+const heroIsDrawing = heroSlot.startsWith('drawing-');
+const gallery = d.gallery.filter((g) => hasImage(p.id, g.slot) && g.slot !== heroSlot);
+const drawings = d.drawings.filter((x) => hasImage(p.id, x.slot));
+const showCompare = d.comparison && hasImage(p.id, d.comparison.today.slot) && hasImage(p.id, d.comparison.proposed.slot);
+const showSlider = d.slider && hasImage(p.id, d.slider.before.slot) && hasImage(p.id, d.slider.after.slot);
+// A variation shows when it has a picture or a plant list; a tab only for those.
+const variations = (d.variations ?? []).map((v) => ({ ...v, options: v.options.filter((o) => hasImage(p.id, o.slot) || o.plants?.length) })).filter((v) => v.options.length);
+const desc = `${d.title}: ${d.scope}. ${d.facts.location}, ${d.facts.year}.`;
+---
+<Base title={`${d.seoTitle ?? d.title} | Rushikesh Teja`} description={desc}>
+  <article>
+    <header class="p-hero">
+      <div class="container">
+        <div class="p-head">
+          <div class="p-title">
+            <a class="back" href={u('/#work')}>All work</a>
+            <StatusTag status={d.status} />
+            <h1>{d.title}</h1>
+            <p class="lead">{d.scope}</p>
+          </div>
+          <div class="p-visual">
+            {lead && heroIsDrawing ? (
+              <a class="zoomable" href={u(`/work/${p.id}/#drawings`)} aria-label="Go to the drawings">
+                <Slot folder={p.id} name={heroSlot} alt={d.heroAlt} ratio="4 / 3" sizes="(min-width: 60rem) 56vw, 100vw" eager kind="drawing" />
+              </a>
+            ) : (
+              <Slot folder={p.id} name={heroSlot} alt={d.heroAlt} ratio="4 / 3" sizes="(min-width: 60rem) 56vw, 100vw" eager />
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="container"><FactTable facts={d.facts} /></div>
+
+    <section class="section" aria-label="The brief and what I did">
+      <div class:list={['container', d.brief ? 'brief' : 'brief brief--single']}>
+        {d.brief && <div><h2>The brief</h2><p class="lead" set:html={bot(d.brief)} /></div>}
+        <div><h2>What I did</h2><p class={d.brief ? '' : 'lead'} set:html={bot(d.whatIDid)} /></div>
+      </div>
+    </section>
+
+    {variations.length > 0 && (
+      <section class="container sub" aria-labelledby="var-title">
+        <h2 id="var-title">Three options per element</h2>
+        {variations.map((v, vi) => (
+          <div class="var" data-tabs>
+            <div class="var__head">
+              <h3>{v.element}</h3>
+              <div class="seg" role="tablist" aria-label={`${v.element} options`}>
+                {v.options.map((o, oi) => (
+                  <button type="button" role="tab" id={`t-${vi}-${oi}`} aria-controls={`v-${vi}-${oi}`} aria-selected={oi === 0 ? 'true' : 'false'}>
+                    {o.n}{oi === 0 ? ' minimal' : oi === v.options.length - 1 && v.options.length > 1 ? ' premium' : ''}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="var__panels">
+              {v.options.map((o, oi) => (
+                <div class="var__panel" role="tabpanel" id={`v-${vi}-${oi}`} aria-labelledby={`t-${vi}-${oi}`}>
+                  <Slot folder={p.id} name={o.slot} alt={o.alt} ratio="2 / 1" sizes="(min-width: 48rem) 60vw, 100vw" />
+                  <div>
+                    <h4>Option {o.n}{o.label ? `, ${o.label.toLowerCase()}` : ''}</h4>
+                    {o.plants?.length ? <ul>{o.plants.map((pl) => <li set:html={bot(pl)} />)}</ul> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {showCompare && d.comparison && (
+      <section class="container sub" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">Today and proposed</h2>
+        <div class="twoup-wrap" data-tabs>
+          <div class="seg" role="tablist" aria-label="Today or proposed">
+            <button type="button" role="tab" id="tc-0" aria-controls="pc-0" aria-selected="true">Today</button>
+            <button type="button" role="tab" id="tc-1" aria-controls="pc-1" aria-selected="false">Proposed</button>
+          </div>
+          <div class="twoup">
+            {[d.comparison.today, d.comparison.proposed].map((s, i) => (
+              <figure role="tabpanel" id={`pc-${i}`} aria-labelledby={`tc-${i}`}>
+                <Slot folder={p.id} name={s.slot} alt={s.alt} ratio="16 / 10" sizes="(min-width: 48rem) 50vw, 100vw" />
+                <figcaption class="caption">{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {showSlider && d.slider && (
+      <section class="container sub" aria-labelledby="ba-title">
+        <h2 id="ba-title">Before and after</h2>
+        <div class="compare" data-compare>
+          <Slot folder={p.id} name={d.slider.before.slot} alt={d.slider.before.alt} sizes="(min-width: 90rem) 1312px, 100vw" />
+          <div class="compare__after"><Slot folder={p.id} name={d.slider.after.slot} alt={d.slider.after.alt} sizes="(min-width: 90rem) 1312px, 100vw" /></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" />
+          <span class="compare__line" aria-hidden="true"></span>
+        </div>
+        <div class="compare__labels caption"><span>Before</span><span>After</span></div>
+      </section>
+    )}
+
+    {hasBody && (
+      <section class="container sub" aria-labelledby="det-title">
+        <h2 id="det-title">Project details</h2>
+        <div class="prose"><Content /></div>
+      </section>
+    )}
+
+    {gallery.length > 0 && (
+      <section class="container sub" aria-labelledby="gal-title">
+        <h2 id="gal-title">Pictures</h2>
+        <ul class="gallery">
+          {gallery.map((g) => <Shot folder={p.id} slot={g.slot} alt={g.alt} caption={g.caption} group="gallery" sizes="(min-width: 48rem) 60vw, 100vw" />)}
+        </ul>
+      </section>
+    )}
+
+    {drawings.length > 0 && (
+      <section class="band band--cream" id="drawings" aria-labelledby="dr-title">
+        <div class="container">
+          <div class="head">
+            <h2 id="dr-title">Drawings</h2>
+            <p class="lead">Landscape layouts, cropped to the drawing area. Open one to zoom.</p>
+          </div>
+          <ul class="drawings">
+            {drawings.map((x) => <Shot folder={p.id} slot={x.slot} alt={x.alt} caption={x.caption} code={x.code} group="drawings" sizes="(min-width: 48rem) 50vw, 100vw" />)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <nav class="container section" aria-label="Next project">
+      <a class="next" href={u(`/work/${next.id}/`)}>
+        <span class="label">Next project</span>
+        <span class="next__name">{next.data.title}</span>
+      </a>
+    </nav>
+  </article>
+</Base>

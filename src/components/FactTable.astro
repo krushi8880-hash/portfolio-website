@@ -1,0 +1,11 @@
+---
+interface Props { facts: { location: string; year: string; type: string; status: string; role: string; software?: string } }
+const { facts } = Astro.props;
+const rows = [
+  ['Location', facts.location], ['Year', facts.year], ['Type', facts.type],
+  ['Status', facts.status], ['My role', facts.role], ['Software', facts.software],
+].filter(([, v]) => v);
+---
+<dl class="facts">
+  {rows.map(([k, v]) => <div class="facts__item"><dt>{k}</dt><dd>{v}</dd></div>)}
+</dl>

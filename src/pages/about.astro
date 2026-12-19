@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Slot from '../components/Slot.astro';
+import { site } from '../site.config';
+import { pdfs } from '../lib/pdfs';
+---
+<Base title="About Kurapati Rushikesh Teja | Landscape designer, Hyderabad" description="Kurapati Rushikesh Teja: B.Sc. (Hons.) Horticulture, freelance landscape designer since November 2024. Education, training and tools.">
+  <section class="page">
+    <div class="container about">
+      <Slot folder="home" name="portrait" alt={`Portrait of ${site.fullName}`} ratio="4 / 5" sizes="(min-width: 60rem) 38vw, 26rem" eager />
+      <div class="about__text">
+        <h1>{site.fullName}</h1>
+        <p class="lead">I am a landscape designer and horticulturist from Hyderabad. My training is in horticulture, so every layout I draw starts with the plant: what suits the light, the space and the care it will actually get.</p>
+        <div class="actions">
+          {pdfs.resume && <a class="btn btn--primary" href={pdfs.resume} download>Resume PDF</a>}
+          {pdfs.portfolio && <a class="btn" href={pdfs.portfolio} download>Portfolio PDF</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--last">
+    <div class="container">
+      <ul class="cv">
+        <li><h2 class="visually-hidden">Record</h2><h3>Education</h3><p>B.Sc. (Hons.) Horticulture, College of Horticulture, Rajendranagar (SKLTGHU), 2021–2025, OGPA 7.17 / 10.</p></li>
+        <li><h3>Training</h3>
+          <div>
+            <p>Horticultural and Industrial Attachment (HIA), Agriprovision, Jan–Mar 2025 (Horticulture Landscape and Design Course).</p>
+            <p>AutoCAD and SketchUp training, Agriprovision, Oct–Nov 2024.</p>
+            <p>RKVY fruit nursery establishment and plant material production.</p>
+            <p>National Bee Board scientific beekeeping, Apr 2025.</p>
+            <p>Navaratnaa Cropscience industrial training (fertiliser and biofertiliser production), Mar 2024.</p>
+          </div>
+        </li>
+        <li><h3>Practice</h3><div><p>Since November 2024 I have run my own landscape projects, from hospital lobbies and warehouse facades to farmhouses, terraces and front yards. I handle the brief, site study, drawings, layouts, estimates and site execution, and I keep clients involved at every design round.</p><p>25+ projects across residential, farmhouse, hospitality, healthcare and commercial sites. Fastest delivery, 15 days.</p></div></li>
+        <li><h3>Tools</h3><p>AutoCAD, SketchUp, Blender, Canva, AI-assisted workflows.</p></li>
+        <li><h3>Also</h3><p>Intercollegiate table tennis, 1st place.</p></li>
+      </ul>
+    </div>
+  </section>
+</Base>

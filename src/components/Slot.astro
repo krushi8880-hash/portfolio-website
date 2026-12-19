@@ -1,0 +1,33 @@
+---
+// One picture place. Renders the optimised picture when its file exists,
+// otherwise a calm placeholder at the same shape (labelled in development only).
+import { Picture } from 'astro:assets';
+import { findImage } from '../lib/images';
+
+interface Props {
+  folder: string;
+  name: string;
+  alt: string;
+  ratio?: string; // e.g. "16 / 9"; omit to keep the picture's own shape
+  sizes?: string;
+  eager?: boolean;
+  kind?: 'photo' | 'drawing';
+  class?: string;
+}
+const { folder, name, alt, ratio, sizes = '(min-width: 60rem) 50vw, 100vw', eager = false, kind = name.startsWith('drawing-') ? 'drawing' : 'photo', class: cls = '' } = Astro.props;
+const img = findImage(folder, name);
+const widths = img ? [480, 800, 1200, 1600, 2000].filter((w) => w < img.width).concat(Math.min(img.width, 2400)) : [];
+const style = ratio ? `aspect-ratio: ${ratio}` : img ? `aspect-ratio: ${img.width} / ${img.height}` : 'aspect-ratio: 4 / 3';
+const dev = import.meta.env.DEV;
+---
+{img ? (
+  <div class:list={['slot', `slot--${kind}`, cls]} style={style}>
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  </div>
+) : (
+  <div class:list={['slot', 'slot--empty', `slot--${kind}`, cls]} style={style} role="img" aria-label={`${alt} (photo to come)`}>
+    <svg class="slot__leaf" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50C14 28 28 14 50 14c0 22-14 36-36 36Zm0 0 22-22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    {dev && <span class="slot__dev">Photo coming: {folder}/{name}</span>}
+  </div>
+)}

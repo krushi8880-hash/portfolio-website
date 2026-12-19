@@ -1,0 +1,22 @@
+---
+// A gallery picture or drawing that opens in the viewer. Renders nothing when its file is missing.
+import { getImage } from 'astro:assets';
+import Slot from './Slot.astro';
+import { findImage } from '../lib/images';
+import { bot } from '../lib/text';
+
+interface Props { folder: string; slot: string; alt: string; caption?: string; code?: string; group: string; ratio?: string; sizes?: string; }
+const { folder, slot, alt, caption, code, group, ratio, sizes } = Astro.props;
+const img = findImage(folder, slot);
+const kind = slot.startsWith('drawing-') ? 'drawing' : 'photo';
+const full = img ? await getImage({ src: img, width: Math.min(img.width, kind === 'drawing' ? 3200 : 2000), format: kind === 'drawing' ? 'png' : 'webp' }) : null;
+const capHtml = [code ? `<span class="drawing-code">${code}</span>` : '', caption ? bot(caption) : ''].join('');
+---
+{img && full && (
+  <li>
+    <a class="zoomable" href={full.src} data-view={group} data-kind={kind} data-alt={alt} data-caption={capHtml} aria-label={`${alt}, open larger`}>
+      <Slot folder={folder} name={slot} alt={alt} ratio={ratio} sizes={sizes} kind={kind} />
+    </a>
+    {(caption || code) && <p class="caption" set:html={capHtml} />}
+  </li>
+)}

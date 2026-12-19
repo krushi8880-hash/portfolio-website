@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Slot from '../components/Slot.astro';
+import StatusTag from '../components/StatusTag.astro';
+import { u } from '../lib/url';
+import { leadImage, hasImage } from '../lib/images';
+import { pdfs } from '../lib/pdfs';
+import { site, whatsappUrl } from '../site.config';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  ['all', 'All'],
+  ['corporate', 'Corporate and healthcare'],
+  ['residential', 'Residential and farmhouse'],
+  ['terrace', 'Terrace'],
+  ['drawings', 'Drawings'],
+] as const;
+
+// The lead picture for each card: its hero, else its first gallery picture or drawing.
+const cardSlot = (p: (typeof projects)[number]) => {
+  const fall = [...p.data.gallery.map((g) => g.slot), ...p.data.drawings.map((d) => d.slot), ...(p.data.variations?.flatMap((v) => v.options.map((o) => o.slot)) ?? [])];
+  return leadImage(p.id, fall)?.slot ?? 'hero';
+};
+
+const kompally = projects.find((p) => p.id === 'kompally-residence')!;
+const more = [
+  ['Kenworth Tower 12, parking planters', 'May–Jun 2025', 'Design and execution'],
+  ['Bistro entrance, Madhapur', '2025', '3D design in SketchUp'],
+  ['Taj Deccan restaurant', '2025', 'Execution supervision, plant arrangement'],
+  ['Terrace irrigation, Amberpet', '2025', 'Irrigation installation'],
+  ['Farmhouse, Bodhan', '2025', 'Landscape design and planting plan'],
+  ['Function hall, Kondamallepally', '2024', 'Landscape design'],
+  ['Farmhouse with amphitheatre', '', 'AutoCAD layout'],
+  ['Park layout', '', 'Landscape layout'],
+  ['Industrial designer planter', '', 'Planter design'],
+];
+---
+<Base title="Rushikesh Teja, landscape designer and horticulturist, Hyderabad" description="Landscape designer and horticulturist in Hyderabad. Site study, planting plans, AutoCAD, SketchUp and Blender drawings, landscape layouts and execution across 25+ projects.">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__head">
+          <h1 id="hero-title">Plants first. Then the design.</h1>
+          <p class="lead">Landscape designer and horticulturist in Hyderabad, from site study to planting.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={whatsappUrl} target="_blank" rel="noopener">WhatsApp me</a>
+            {pdfs.portfolio && <a class="btn" href={pdfs.portfolio} download>Portfolio PDF</a>}
+          </div>
+      </div>
+      <figure class="hero__photo">
+        <Slot folder="home" name="hero" alt="A monstera in a black patterned planter" ratio="4 / 5" sizes="(min-width: 60rem) 34vw, 26rem" eager />
+        {hasImage('home', 'hero') && <figcaption class="caption">Monstera in a black planter</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="container">
+        <div class="work__head">
+          <h2 id="work-title">Selected work</h2>
+          <ul class="chips" aria-label="Filter projects">
+            {filters.map(([key, label]) => (
+              <li><a class="chip" href={key === 'all' ? '#work' : `#work-${key}`} data-filter={key} aria-current={key === 'all' ? 'true' : 'false'}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
+          <p class="visually-hidden" aria-live="polite" data-filter-count></p>
+          <ol class="index">
+            {projects.map((p, i) => {
+              const firstOf = filters.filter(([k]) => k !== 'all' && p.data.categories.includes(k as never) && projects.findIndex((q) => q.data.categories.includes(k as never)) === i).map(([k]) => k);
+              return (
+                <li data-cats={p.data.categories.join(' ')}>
+                  {firstOf.map((k) => <span id={`work-${k}`} />)}
+                  <a class="ix" href={u(`/work/${p.id}/`)}>
+                    <Slot folder={p.id} name={cardSlot(p)} alt="" ratio="4 / 3" sizes={i === 0 ? '360px' : '240px'} eager={i < 2} />
+                    <span class="ix__text">
+                      <span class="ix__title">{p.data.title}</span>
+                      <span class="ix__scope">{p.data.scope}</span>
+                      <span class="ix__meta ix__meta-inline">{p.data.facts.location}, {p.data.facts.year}</span>
+                    </span>
+                    <span class="ix__meta ix__meta-col">{p.data.facts.location}<br />{p.data.facts.year}</span>
+                    <span class="ix__tag"><StatusTag status={p.data.status} /></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="case-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="case-title">One project, opened up</h2>
+        <p class="lead">Kompally residence: the front and back yards of a family home, now under design. 8 drawing sets, 42 A2 sheets and a quantity BOQ for the contractor.</p>
+      </div>
+      <div class="case__row">
+        <figure class="case__main">
+          <a class="zoomable" href={u(`/work/${kompally.id}/`)} aria-label="Kompally residence, read the project">
+            <Slot folder={kompally.id} name="hero" alt={kompally.data.heroAlt} ratio="3 / 2" sizes="(min-width: 48rem) 58vw, 100vw" />
+          </a>
+          <figcaption class="caption">Proposed pond with stone seaters (Blender model)</figcaption>
+        </figure>
+        <div class="case__side">
+          <figure>
+            <Slot folder={kompally.id} name="site-today" alt="The back yard as it is today" ratio="16 / 9" sizes="(min-width: 48rem) 36vw, 100vw" />
+            <figcaption class="caption">The back yard today</figcaption>
+          </figure>
+          <figure>
+            <Slot folder={kompally.id} name="drawing-pond-section" alt="Pond section A-A showing the RCC shell, stone lining and ledge seat" ratio="16 / 9" sizes="(min-width: 48rem) 36vw, 100vw" />
+            <figcaption class="caption">A-02, pond section A-A</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="case__foot">
+        <p>Pond plumbing and filtration, drip irrigation, 12 V lighting, floor drains on soak pits.</p>
+        <a class="textlink" href={u(`/work/${kompally.id}/`)}>Read the project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--deep" id="approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="approach-title">From brief to site, one person accountable</h2>
+        <p class="lead">The same five steps on every project, whatever its size.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>Detailed questions, preferences, budget and upkeep.</p></li>
+        <li><h3>Site analysis</h3><p>Measurements, levels, drainage and existing trees.</p></li>
+        <li><h3>Concept</h3><p>Two or three options, each with a plant list.</p></li>
+        <li><h3>Drawings and BOQ</h3><p>AutoCAD plans; hardscape, plumbing, lighting and irrigation layouts; quantities.</p></li>
+        <li><h3>Execution</h3><p>Planting, site coordination and handover.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="do-title">
+    <div class="container split-head">
+      <div class="head">
+        <h2 id="do-title">What I do</h2>
+        <p class="lead">25+ projects across hospitals, offices, farmhouses, terraces and homes.</p>
+      </div>
+      <ul class="rows">
+        <li><h3>Design</h3><p>Residential, farmhouse, corporate indoor, terrace and commercial farm landscapes.</p></li>
+        <li><h3>Horticulture</h3><p>Vegetable and terrace gardens, hydroponic setups, nursery management, corporate plant gifting.</p></li>
+        <li><h3>Water and layouts</h3><p>Ponds, koi ponds and waterfalls; hardscape, plumbing, lighting and irrigation layouts; BOQs and estimates.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--cream" aria-labelledby="more-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="more-title">More projects</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Scope and role</th></tr></thead>
+          <tbody>
+            {more.map(([name, year, scope]) => <tr><td>{name}</td><td class="num">{year}</td><td>{scope}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about">
+      <Slot folder="home" name="portrait" alt={`Portrait of ${site.fullName}`} ratio="4 / 5" sizes="(min-width: 60rem) 38vw, 26rem" />
+      <div class="about__text">
+        <h2 id="about-title">{site.fullName}</h2>
+        <p>I am a landscape designer and horticulturist from Hyderabad. My training is in horticulture, so every layout I draw starts with the plant: what suits the light, the space and the care it will actually get.</p>
+        <dl class="keyfacts">
+          <div><dt>Projects delivered</dt><dd>25+</dd></div>
+          <div><dt>In practice</dt><dd>2 years</dd></div>
+          <div><dt>Fastest delivery</dt><dd>15 days</dd></div>
+        </dl>
+        <p class="label">AutoCAD, SketchUp, Blender, Canva</p>
+        <p><a class="textlink" href={u('/about/')}>Education, training and tools</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
