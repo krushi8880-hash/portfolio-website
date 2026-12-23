@@ -21,6 +21,15 @@ const person = {
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
   ...(site.showLinkedIn ? { sameAs: [site.linkedIn] } : {}),
 };
+const business = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.businessName,
+  description: `Landscape design and horticulture for ${site.clientTypes.join(', ').toLowerCase()}.`,
+  url: new URL(u('/'), Astro.site).href, telephone: site.phoneTel, email: `mailto:${site.email}`, image: ogUrl,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
+  areaServed: site.areasServed.map((name) => ({ '@type': name === 'India' ? 'Country' : 'AdministrativeArea', name })),
+  founder: { '@type': 'Person', name: site.fullName, jobTitle: site.jobTitle },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: site.services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
+};
 const year = 2026;
 ---
 <!doctype html>
@@ -43,6 +52,7 @@ const year = 2026;
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

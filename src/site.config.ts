@@ -19,6 +19,18 @@ export const site = {
   portfolioPdf: 'Rushikesh_Teja_Landscape_Portfolio_2026.pdf',
   // Where `npm run photos` copies pictures from. Change it if the folder moves.
   photosDir: 'D:\\Oasis_Application\\7_Website_Photos',
+  // Business details for Google (structured data). Keep in step with the Google Business Profile.
+  businessName: 'Rushikesh Teja, Landscape designer',
+  services: [
+    'Site study',
+    'Planting plans',
+    'Landscape layouts: hardscape, plumbing, lighting and irrigation',
+    '3D visualisation',
+    'Execution and installation',
+    'Garden maintenance',
+  ],
+  clientTypes: ['Homes and villas', 'Farmhouses', 'Terrace gardens', 'Offices and hospitals'],
+  areasServed: ['Hyderabad', 'Rangareddy', 'Medchal-Malkajgiri', 'Telangana', 'India'],
 };
 
 export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`;
