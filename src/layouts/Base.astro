@@ -27,7 +27,6 @@ const business = {
   url: new URL(u('/'), Astro.site).href, telephone: site.phoneTel, email: `mailto:${site.email}`, image: ogUrl,
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: 'IN' },
   areaServed: site.areasServed.map((name) => ({ '@type': name === 'India' ? 'Country' : 'AdministrativeArea', name })),
-  founder: { '@type': 'Person', name: site.fullName, jobTitle: site.jobTitle },
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: site.services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
 };
 const year = 2026;

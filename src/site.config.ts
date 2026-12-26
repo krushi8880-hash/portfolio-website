@@ -20,7 +20,8 @@ export const site = {
   // Where `npm run photos` copies pictures from. Change it if the folder moves.
   photosDir: 'D:\\Oasis_Application\\7_Website_Photos',
   // Business details for Google (structured data). Keep in step with the Google Business Profile.
-  businessName: 'Rushikesh Teja, Landscape designer',
+  // Individual freelancer, no registered business. Update the name once the consultancy is registered.
+  businessName: 'Rushikesh Teja',
   services: [
     'Site study',
     'Planting plans',
